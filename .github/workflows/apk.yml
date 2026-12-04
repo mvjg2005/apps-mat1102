@@ -19,4 +19,4 @@ jobs:
       - name: Publicar APK
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v1.0-${{ github.run_number }}" Geometria3D.apk --target "${{ github.sha }}" --title "Geometría 3D v1.0-${{ github.run_number }}" --notes "Descarga Geometria3D.apk e instálalo en tu celular Android."
+        run: gh release create "v1.1-${{ github.run_number }}" Geometria3D.apk --target "${{ github.sha }}" --title "Geometría 3D v1.1-${{ github.run_number }}" --notes "Descarga Geometria3D.apk e instálalo en tu celular Android."

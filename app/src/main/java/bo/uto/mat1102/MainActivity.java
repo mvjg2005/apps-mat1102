@@ -88,6 +88,11 @@ public class MainActivity extends Activity {
 
     private View paginaDistancia() {
         LinearLayout p = columna();
+        indicaciones(p, "Ingrese los datos para calcular la distancia y el punto medio entre dos puntos",
+                "1. Escriba las coordenadas del punto A.\n"
+                + "2. Escriba las coordenadas del punto B.\n"
+                + "3. Para un número negativo, toque + / −.\n"
+                + "4. Presione CALCULAR.");
         EditText[] a = vector(p, "Punto A", "x₁", "y₁", "z₁");
         EditText[] b = vector(p, "Punto B", "x₂", "y₂", "z₂");
         p.addView(texto("Para puntos en 2D, escribe 0 en z.", 13, GRIS, false), margen(8, 0));
@@ -108,6 +113,11 @@ public class MainActivity extends Activity {
 
     private View paginaPlano() {
         LinearLayout p = columna();
+        indicaciones(p, "Ingrese los datos para calcular la proyección de un punto sobre un plano",
+                "1. Escriba las coordenadas del punto P.\n"
+                + "2. Escriba a, b, c y d del plano. Si es ax + by + cz = k, entonces d = −k.\n"
+                + "3. Para un número negativo, toque + / −.\n"
+                + "4. Presione CALCULAR.");
         EditText[] punto = vector(p, "Punto P", "x", "y", "z");
         EditText[] n = vector(p, "Plano: ax + by + cz + d = 0", "a", "b", "c");
         EditText[] d = vector(p, "Término independiente", "d");
@@ -130,6 +140,11 @@ public class MainActivity extends Activity {
 
     private View paginaRecta() {
         LinearLayout p = columna();
+        indicaciones(p, "Ingrese los datos para calcular la proyección de un punto sobre una recta",
+                "1. Escriba las coordenadas del punto P.\n"
+                + "2. Escriba un punto A de la recta y su vector director v.\n"
+                + "3. Para un número negativo, toque + / −.\n"
+                + "4. Presione CALCULAR.");
         EditText[] punto = vector(p, "Punto P", "x", "y", "z");
         EditText[] a = vector(p, "Punto A de la recta", "x₀", "y₀", "z₀");
         EditText[] v = vector(p, "Vector director v", "v₁", "v₂", "v₃");
@@ -160,25 +175,59 @@ public class MainActivity extends Activity {
         LinearLayout fila = new LinearLayout(this);
         EditText[] campos = new EditText[etiquetas.length];
         for (int i = 0; i < etiquetas.length; i++) {
+            LinearLayout celda = columna();
+            TextView etiqueta = texto(etiquetas[i], 15, GRIS, true);
+            etiqueta.setGravity(Gravity.CENTER);
+            celda.addView(etiqueta);
+
             EditText e = new EditText(this);
-            e.setHint(etiquetas[i]);
-            e.setHintTextColor(GRIS);
+            e.setHint("valor");
+            e.setHintTextColor(Color.parseColor("#6C6876"));
             e.setTextColor(TEXTO);
             e.setTextSize(18);
             e.setGravity(Gravity.CENTER);
             e.setSingleLine(true);
+            e.setSelectAllOnFocus(false);
             e.setKeyListener(DigitsKeyListener.getInstance("0123456789.,-"));
             e.setRawInputType(InputType.TYPE_CLASS_NUMBER
                     | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
-            e.setBackground(fondo(CAMPO, CAMPO, 10));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(52), 1);
+            e.setBackground(fondo(CAMPO, Color.parseColor("#4A4430"), 10));
+            LinearLayout.LayoutParams le = new LinearLayout.LayoutParams(-1, dp(52));
+            le.setMargins(0, dp(4), 0, dp(6));
+            celda.addView(e, le);
+
+            Button signo = boton("+ / −");
+            signo.setTextColor(DORADO);
+            signo.setPadding(0, 0, 0, 0);
+            signo.setBackground(fondo(TARJETA, DORADO, 10));
+            signo.setContentDescription("Cambiar signo de " + etiquetas[i]);
+            signo.setOnClickListener(v -> cambiarSigno(e));
+            celda.addView(signo, new LinearLayout.LayoutParams(-1, dp(40)));
+
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
             lp.setMargins(i == 0 ? 0 : dp(4), 0, i == etiquetas.length - 1 ? 0 : dp(4), 0);
-            fila.addView(e, lp);
+            fila.addView(celda, lp);
             campos[i] = e;
         }
         tarjeta.addView(fila, margen(8, 0));
         padre.addView(tarjeta, margen(12, 0));
         return campos;
+    }
+
+    private void cambiarSigno(EditText e) {
+        String s = e.getText().toString();
+        e.setText(s.startsWith("-") ? s.substring(1) : "-" + s);
+        e.requestFocus();
+        e.setSelection(e.getText().length());
+    }
+
+    private void indicaciones(LinearLayout padre, String titulo, String pasos) {
+        LinearLayout caja = columna();
+        caja.setPadding(dp(14), dp(12), dp(14), dp(12));
+        caja.setBackground(fondo(Color.parseColor("#2A2412"), DORADO, 16));
+        caja.addView(texto(titulo, 17, DORADO_CLARO, true));
+        caja.addView(texto(pasos, 14, TEXTO, false), margen(6, 0));
+        padre.addView(caja, margen(12, 0));
     }
 
     private void acciones(LinearLayout padre, Calculo calculo, EditText[]... grupos) {

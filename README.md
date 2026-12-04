@@ -7,3 +7,5 @@ Aplicación Android con tres cálculos:
 3. Proyección de un punto sobre una recta `X = A + t·v`.
 
 Cada resultado muestra el procedimiento. GitHub Actions compila el APK y lo publica en **Releases**.
+
+Incluye cálculo exacto con fracciones y raíces, procedimiento paso a paso, gráfico 3D, recta por dos puntos, ejemplos, historial y compartir.
